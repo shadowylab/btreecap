@@ -25,6 +25,17 @@ pub struct BTreeCapSet<T> {
     capacity: Capacity,
 }
 
+impl<T> Default for BTreeCapSet<T>
+where
+    T: Ord,
+{
+    /// Create a new unbounded set.
+    #[inline]
+    fn default() -> Self {
+        Self::unbounded()
+    }
+}
+
 impl<T> PartialEq for BTreeCapSet<T>
 where
     T: PartialEq,
