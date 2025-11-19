@@ -3,5 +3,5 @@
 version = 3
 
 [[package]]
-name = "breecap"
+name = "btreecap"
 version = "0.1.0"

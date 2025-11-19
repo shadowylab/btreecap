@@ -116,7 +116,7 @@ where
     /// # Examples
     ///
     /// ```
-    /// use breecap::BTreeCapSet;
+    /// use btreecap::BTreeCapSet;
     ///
     /// let mut v = BTreeCapSet::unbounded();
     /// assert_eq!(v.len(), 0);
@@ -133,7 +133,7 @@ where
     /// # Examples
     ///
     /// ```
-    /// use breecap::BTreeCapSet;
+    /// use btreecap::BTreeCapSet;
     ///
     /// let mut v = BTreeCapSet::unbounded();
     /// assert!(v.is_empty());
@@ -261,7 +261,7 @@ where
     /// # Examples
     ///
     /// ```
-    /// use breecap::BTreeCapSet;
+    /// use btreecap::BTreeCapSet;
     ///
     /// let mut set = BTreeCapSet::unbounded();
     ///

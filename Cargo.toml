@@ -1,5 +1,5 @@
 [package]
-name = "breecap"
+name = "btreecap"
 version = "0.1.0"
 edition = "2021"
 description = "BTree with configurable capacity limits and overflow policies"
