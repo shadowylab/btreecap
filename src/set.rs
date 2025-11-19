@@ -7,60 +7,7 @@ use core::cmp::Ordering;
 use core::hash::{Hash, Hasher};
 use core::num::NonZeroUsize;
 
-/// Represents the possible options for removing a value.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum OverCapacityPolicy {
-    /// Pop first value
-    #[default]
-    First,
-    /// Pop last value
-    Last,
-}
-
-/// Represents the possible options for the capacity of the set.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
-pub enum Capacity {
-    /// Unbounded capacity
-    #[default]
-    Unbounded,
-    /// Bounded capacity
-    Bounded {
-        /// Maximum capacity
-        max: NonZeroUsize,
-        /// Overflow policy
-        policy: OverCapacityPolicy,
-    },
-}
-
-impl PartialOrd for Capacity {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-impl Ord for Capacity {
-    fn cmp(&self, other: &Self) -> Ordering {
-        match (self, other) {
-            (Self::Unbounded, Self::Unbounded) => Ordering::Equal,
-            (Self::Unbounded, Self::Bounded { .. }) => Ordering::Greater,
-            (Self::Bounded { .. }, Self::Unbounded) => Ordering::Less,
-            (Self::Bounded { max: this_max, .. }, Self::Bounded { max: other_max, .. }) => {
-                this_max.cmp(other_max)
-            }
-        }
-    }
-}
-
-impl Capacity {
-    /// Create a new bounded capacity with default [`OverCapacityPolicy`].
-    #[inline]
-    pub fn bounded(max: NonZeroUsize) -> Self {
-        Self::Bounded {
-            max,
-            policy: OverCapacityPolicy::default(),
-        }
-    }
-}
+use crate::{Capacity, OverCapacityPolicy};
 
 /// Result of [`BTreeCapSet::insert`].
 #[derive(Debug, Clone)]
@@ -169,7 +116,7 @@ where
     /// # Examples
     ///
     /// ```
-    /// use breecap::set::BTreeCapSet;
+    /// use breecap::BTreeCapSet;
     ///
     /// let mut v = BTreeCapSet::unbounded();
     /// assert_eq!(v.len(), 0);
@@ -186,7 +133,7 @@ where
     /// # Examples
     ///
     /// ```
-    /// use breecap::set::BTreeCapSet;
+    /// use breecap::BTreeCapSet;
     ///
     /// let mut v = BTreeCapSet::unbounded();
     /// assert!(v.is_empty());
@@ -314,7 +261,7 @@ where
     /// # Examples
     ///
     /// ```
-    /// use breecap::set::BTreeCapSet;
+    /// use breecap::BTreeCapSet;
     ///
     /// let mut set = BTreeCapSet::unbounded();
     ///
