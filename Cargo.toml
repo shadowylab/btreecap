@@ -10,3 +10,8 @@ license = "MIT"
 readme = "README.md"
 rust-version = "1.66.0"
 keywords = ["btree"]
+
+[features]
+default = ["std"]
+# Enables std library
+std = []

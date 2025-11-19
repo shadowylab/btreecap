@@ -1,11 +1,11 @@
 //! BTreeSet with configurable capacity limits and overflow policies.
 
-use std::borrow::Borrow;
-use std::cmp::Ordering;
-use std::collections::btree_set::{IntoIter, Iter};
-use std::collections::BTreeSet;
-use std::hash::{Hash, Hasher};
-use std::num::NonZeroUsize;
+use alloc::collections::btree_set::{IntoIter, Iter};
+use alloc::collections::BTreeSet;
+use core::borrow::Borrow;
+use core::cmp::Ordering;
+use core::hash::{Hash, Hasher};
+use core::num::NonZeroUsize;
 
 /// Represents the possible options for removing a value.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
